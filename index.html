@@ -1,0 +1,2517 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thamra Tech - الأهمية الاستراتيجية لأسس المبيدات الزراعية</title>
+    
+    <!-- مكتبات خارجية -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <style>
+        :root {
+            --primary-color: #2e7d32;
+            --primary-light: #60ad5e;
+            --primary-dark: #005005;
+            --secondary-color: #8bc34a;
+            --accent-color: #ff9800;
+            --text-color: #333;
+            --light-bg: #f5f9f5;
+            --white: #ffffff;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Tajawal', sans-serif;
+            color: var(--text-color);
+            background-color: var(--light-bg);
+            overflow-x: hidden;
+        }
+        
+        /* الخلفية ثلاثية الأبعاد */
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* رأس الصفحة */
+        header {
+            text-align: center;
+            padding: 40px 0;
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            border-radius: 15px;
+            color: var(--white);
+            box-shadow: var(--shadow);
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0) 70%);
+            animation: pulse 4s infinite alternate;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(0.8); opacity: 0.5; }
+            100% { transform: scale(1.2); opacity: 0.2; }
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .logo i {
+            font-size: 48px;
+            color: var(--secondary-color);
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+        
+        /* قائمة التنقل */
+        nav {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .nav-tab {
+            padding: 12px 25px;
+            background: var(--white);
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .nav-tab:hover {
+            background: var(--primary-light);
+            color: var(--white);
+        }
+        
+        .nav-tab.active {
+            background: var(--primary-color);
+            color: var(--white);
+        }
+        
+        /* بطاقة المحتوى */
+        .content-card {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            margin-bottom: 30px;
+            transition: var(--transition);
+        }
+        
+        .content-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* صفحة المحتوى */
+        .content-page {
+            display: none;
+        }
+        
+        .content-page.active {
+            display: block;
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* تصميم المحتوى */
+        .chapter {
+            margin-bottom: 40px;
+        }
+        
+        .chapter-title {
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--secondary-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .section {
+            margin-bottom: 30px;
+        }
+        
+        .section-title {
+            font-size: 1.4rem;
+            color: var(--primary-dark);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .subsection {
+            margin-bottom: 20px;
+            padding-right: 20px;
+        }
+        
+        .subsection-title {
+            font-size: 1.2rem;
+            color: var(--accent-color);
+            margin-bottom: 10px;
+        }
+        
+        p {
+            line-height: 1.8;
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+        
+        .highlight {
+            background: rgba(139, 195, 74, 0.2);
+            padding: 2px 5px;
+            border-radius: 4px;
+            font-weight: 500;
+        }
+        
+        .practical-value {
+            background: var(--light-bg);
+            border-right: 4px solid var(--secondary-color);
+            padding: 15px;
+            border-radius: 0 8px 8px 0;
+            margin: 15px 0;
+        }
+        
+        .practical-value-title {
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        /* الجداول */
+        .custom-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        
+        .custom-table th, .custom-table td {
+            padding: 15px;
+            text-align: right;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .custom-table th {
+            background: var(--primary-color);
+            color: var(--white);
+            font-weight: bold;
+        }
+        
+        .custom-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .custom-table tr:nth-child(even) {
+            background: rgba(245, 249, 245, 0.5);
+        }
+        
+        /* القوائم */
+        .custom-list {
+            list-style-type: none;
+            padding-right: 20px;
+            margin: 15px 0;
+        }
+        
+        .custom-list li {
+            position: relative;
+            padding: 8px 0 8px 25px;
+            margin-bottom: 8px;
+        }
+        
+        .custom-list li::before {
+            content: '\f00c';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            right: -30px;
+            color: var(--secondary-color);
+        }
+        
+        .numbered-list {
+            counter-reset: item;
+            list-style-type: none;
+            padding-right: 20px;
+            margin: 15px 0;
+        }
+        
+        .numbered-list li {
+            position: relative;
+            padding: 8px 0 8px 40px;
+            margin-bottom: 8px;
+            counter-increment: item;
+        }
+        
+        .numbered-list li::before {
+            content: counter(item);
+            position: absolute;
+            right: -40px;
+            width: 30px;
+            height: 30px;
+            background: var(--secondary-color);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        
+        /* البطاقات التفاعلية */
+        .interactive-card {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .interactive-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .interactive-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 5px;
+            height: 100%;
+            background: var(--secondary-color);
+            transition: width 0.3s ease;
+        }
+        
+        .interactive-card:hover::before {
+            width: 100%;
+            opacity: 0.1;
+        }
+        
+        .card-title {
+            font-size: 1.3rem;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .card-content {
+            color: var(--text-color);
+        }
+        
+        .card-icon {
+            font-size: 2rem;
+            color: var(--secondary-color);
+            margin-bottom: 10px;
+        }
+        
+        /* الأكورديون */
+        .accordion {
+            margin-bottom: 20px;
+        }
+        
+        .accordion-item {
+            background: var(--white);
+            border-radius: 8px;
+            margin-bottom: 10px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+        
+        .accordion-header {
+            padding: 15px 20px;
+            background: var(--primary-color);
+            color: var(--white);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition);
+        }
+        
+        .accordion-header:hover {
+            background: var(--primary-dark);
+        }
+        
+        .accordion-icon {
+            transition: transform 0.3s ease;
+        }
+        
+        .accordion-item.active .accordion-icon {
+            transform: rotate(180deg);
+        }
+        
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+        
+        .accordion-item.active .accordion-content {
+            max-height: 1000px;
+        }
+        
+        .accordion-body {
+            padding: 20px;
+        }
+        
+        /* الإحصائيات التفاعلية */
+        .stats-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .stat-card {
+            flex: 1;
+            min-width: 200px;
+            background: var(--white);
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: var(--transition);
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+        
+        .stat-label {
+            font-size: 1rem;
+            color: var(--text-color);
+        }
+        
+        .stat-icon {
+            font-size: 2rem;
+            color: var(--secondary-color);
+            margin-bottom: 10px;
+        }
+        
+        /* الرسم البياني */
+        .chart-container {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: var(--shadow);
+            margin: 20px 0;
+            height: 400px;
+        }
+        
+        /* زر البدء */
+        .start-btn {
+            display: block;
+            width: 250px;
+            margin: 40px auto;
+            padding: 15px 30px;
+            background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+            color: var(--white);
+            font-size: 1.2rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(46, 125, 50, 0.3);
+            text-align: center;
+        }
+        
+        .start-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(46, 125, 50, 0.4);
+        }
+        
+        /* صفحة الاختبار */
+        .quiz-container {
+            display: none;
+        }
+        
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .timer {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--primary-color);
+            color: var(--white);
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: bold;
+        }
+        
+        .progress-container {
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .progress-bar {
+            height: 20px;
+            background: #e0e0e0;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .progress {
+            height: 100%;
+            background: linear-gradient(90deg, var(--secondary-color), var(--primary-color));
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+        
+        .question-container {
+            margin-bottom: 30px;
+        }
+        
+        .question {
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: var(--light-bg);
+            border-radius: 10px;
+            border-right: 5px solid var(--primary-color);
+        }
+        
+        .options {
+            display: grid;
+            gap: 15px;
+        }
+        
+        .option {
+            padding: 15px 20px;
+            background: var(--white);
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+        }
+        
+        .option:hover {
+            border-color: var(--primary-color);
+            background: rgba(46, 125, 50, 0.05);
+        }
+        
+        .option.selected {
+            border-color: var(--primary-color);
+            background: rgba(46, 125, 50, 0.1);
+        }
+        
+        .option-letter {
+            width: 30px;
+            height: 30px;
+            background: var(--primary-color);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 15px;
+            font-weight: bold;
+        }
+        
+        .quiz-navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+        
+        .nav-btn {
+            padding: 12px 25px;
+            background: var(--primary-color);
+            color: var(--white);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .nav-btn:hover {
+            background: var(--primary-dark);
+        }
+        
+        .nav-btn:disabled {
+            background: #cccccc;
+            cursor: not-allowed;
+        }
+        
+        .submit-btn {
+            background: var(--accent-color);
+            margin: 30px auto;
+            display: block;
+        }
+        
+        .submit-btn:hover {
+            background: #e68900;
+        }
+        
+        /* صفحة النتائج */
+        .results-container {
+            display: none;
+            text-align: center;
+        }
+        
+        .results-header {
+            margin-bottom: 30px;
+        }
+        
+        .results-title {
+            font-size: 2.2rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        .score {
+            font-size: 3rem;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+        
+        .score.pass {
+            color: var(--primary-color);
+        }
+        
+        .score.fail {
+            color: #e53935;
+        }
+        
+        .results-details {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+        
+        .result-item {
+            background: var(--white);
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            min-width: 200px;
+        }
+        
+        .result-value {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .result-value.correct {
+            color: var(--primary-color);
+        }
+        
+        .result-value.incorrect {
+            color: #e53935;
+        }
+        
+        .result-label {
+            color: #666;
+        }
+        
+        .review-container {
+            margin-top: 40px;
+            text-align: right;
+        }
+        
+        .review-title {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+        
+        .review-item {
+            background: var(--white);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: var(--shadow);
+        }
+        
+        .review-question {
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .review-options {
+            margin-bottom: 15px;
+        }
+        
+        .review-option {
+            padding: 8px 15px;
+            margin-bottom: 5px;
+            border-radius: 5px;
+        }
+        
+        .review-option.user-answer {
+            background: rgba(229, 57, 53, 0.1);
+            border-right: 3px solid #e53935;
+        }
+        
+        .review-option.correct-answer {
+            background: rgba(46, 125, 50, 0.1);
+            border-right: 3px solid var(--primary-color);
+        }
+        
+        .review-explanation {
+            background: var(--light-bg);
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+            font-style: italic;
+        }
+        
+        .restart-btn {
+            margin-top: 30px;
+            background: var(--primary-color);
+        }
+        
+        /* تصميم متجاوب */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .subtitle {
+                font-size: 1rem;
+            }
+            
+            .quiz-header {
+                flex-direction: column;
+            }
+            
+            .progress-container {
+                width: 100%;
+            }
+            
+            .results-details {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .custom-table {
+                font-size: 0.9rem;
+            }
+            
+            .custom-table th, .custom-table td {
+                padding: 10px;
+            }
+            
+            .stats-container {
+                flex-direction: column;
+            }
+        }
+        
+        /* تأثيرات الحركة */
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        /* تأثيرات ثلاثية الأبعاد للبطاقات */
+        .card-3d {
+            transform-style: preserve-3d;
+            transition: transform 0.5s;
+        }
+        
+        .card-3d:hover {
+            transform: rotateY(5deg);
+        }
+        
+        /* زر التمرير للأعلى */
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--primary-color);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            z-index: 1000;
+        }
+        
+        .scroll-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .scroll-top:hover {
+            background: var(--primary-dark);
+        }
+        
+        /* الأيقونات المتحركة */
+        .animated-icon {
+            display: inline-block;
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+            40% {transform: translateY(-10px);}
+            60% {transform: translateY(-5px);}
+        }
+                .articles:hover{
+            color: #e0e0e0;
+        }
+        .articles a:hover{
+            color: #e0e0e0;
+        }
+    </style>
+</head>
+<body>
+    <!-- الخلفية ثلاثية الأبعاد -->
+    <canvas id="bg-canvas"></canvas>
+    
+    <div class="container">
+        <!-- رأس الصفحة -->
+        <header class="card-3d">
+            <div class="logo">
+                <i class="fas fa-leaf"></i>
+                <h1>Thamra Tech</h1>
+            </div>
+            <p style="text-align: center !important;" class="subtitle">الأهمية الاستراتيجية لأسس المبيدات الزراعية للمهندس الزراعي في الميدان</p>
+            <p style="text-align: center !important; font-weight: bold;" class="subtitle">Made By Ahmed Tawheed</p>
+        </header>
+        
+        <!-- قائمة التنقل -->
+        <nav>
+            <div class="nav-tab active" onclick="showPage('home')">
+                <i class="fas fa-home"></i> الرئيسية
+            </div>
+            <div class="nav-tab" onclick="showPage('content')">
+                <i class="fas fa-book"></i> المحتوى العلمي
+            </div>
+            <div class="nav-tab" onclick="showPage('quiz')">
+                <i class="fas fa-question-circle"></i> الاختبار
+            </div>
+            <div style="text-decoration: none; color: #005005; transition: 0.3s linear;" class="nav-tab articles">
+              <a style="text-decoration: none; color: #84ff00; transition: 0.3s linear;" href="https://ahmadtawheed.github.io/Library-of-agricultural-articles-thamra/"> <i class="fas fa-paperclip"></i> مقالات </a> 
+            </div>
+        </nav>
+        
+        <!-- الصفحة الرئيسية -->
+        <div id="home-page" class="content-page active">
+            <div class="content-card fade-in">
+                <h2>مرحباً بك في منصة Thamra Tech</h2>
+                <p style="margin: 20px 0; line-height: 1.8; font-size: 1.1rem;">
+                    لم يعد دور المهندس الزراعي في الحقل يقتصر على مجرد تطبيق التوصيات الفنية أو رش المبيدات بشكل روتيني، 
+                    بل تحول إلى منصب قيادي واستراتيجي يتطلب فهمًا عميقًا ودقيقًا للنظام البيئي الزراعي.
+                </p>
+                <p style="margin: 20px 0; line-height: 1.8; font-size: 1.1rem;">
+                    إن القدرة على اتخاذ قرارات مستنيرة في إدارة الآفات تعد الركيزة الأساسية لضمان استدامة الإنتاج الزراعي وربحيته.
+                </p>
+                
+                <!-- الإحصائيات التفاعلية -->
+                <div class="stats-container">
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-chart-line"></i></div>
+                        <div class="stat-value">40%</div>
+                        <div class="stat-label">خسائر الإنتاج الزراعي بسبب الآفات</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-dollar-sign"></i></div>
+                        <div class="stat-value">70مليار$</div>
+                        <div class="stat-label">خسائر سنوية من الحشرات الغازية</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-weight"></i></div>
+                        <div class="stat-value">1.3مليار طن</div>
+                        <div class="stat-label">فقدان السلع الزراعية بعد الحصاد</div>
+                    </div>
+                </div>
+                
+                <!-- الرسم البياني -->
+                <div class="chart-container">
+                    <canvas id="lossesChart"></canvas>
+                </div>
+                
+                <div style="background: var(--light-bg); padding: 20px; border-radius: 10px; margin: 20px 0;">
+                    <h3 style="color: var(--primary-color); margin-bottom: 10px;">ماذا نقدم في منصة Thamra Tech؟</h3>
+                    <ul class="custom-list">
+                        <li>إطار عمل استراتيجي لإدارة الآفات</li>
+                        <li>فهم عميق لآليات أضرار الحشرات وخصائص المبيدات</li>
+                        <li>طرق المكافحة الوقائية والزراعية</li>
+                        <li>المبيدات الحيوية والحلول المستدامة</li>
+                        <li>المبيدات الكيميائية وخصائصها</li>
+                        <li>استراتيجيات إدارة مقاومة الحشرات</li>
+                    </ul>
+                </div>
+                <div style="display: flex; justify-content: center; gap: 20px; margin-top: 30px; flex-wrap: wrap;">
+                    <button class="start-btn" onclick="showPage('content')">
+                        <i class="fas fa-book-open"></i> استعراض المحتوى
+                    </button>
+                    <button class="start-btn" onclick="showPage('quiz')">
+                        <i class="fas fa-play"></i> بدء الاختبار
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- صفحة المحتوى العلمي -->
+        <div id="content-page" class="content-page">
+            <!-- مقدمة: الإطار الاستراتيجي للمهندس الزراعي في إدارة الآفات -->
+            <div class="content-card fade-in">
+                <h2 class="chapter-title">
+                    <i class="fas fa-chess-king"></i> مقدمة: الإطار الاستراتيجي للمهندس الزراعي في إدارة الآفات
+                </h2>
+                
+                <p>
+                    لم يعد دور المهندس الزراعي في الحقل يقتصر على مجرد تطبيق التوصيات الفنية أو رش المبيدات بشكل روتيني، 
+                    بل تحول إلى منصب قيادي واستراتيجي يتطلب فهمًا عميقًا ودقيقًا للنظام البيئي الزراعي. إن القدرة على اتخاذ قرارات مستنيرة في إدارة الآفات تعد الركيزة الأساسية لضمان استدامة الإنتاج الزراعي وربحيته.
+                </p>
+                
+                <div class="practical-value">
+                    <div class="practical-value-title">
+                        <i class="fas fa-lightbulb"></i> فلسفة المكافحة المتكاملة للآفات (IPM)
+                    </div>
+                    <p>
+                        لا يهدف هذا التقرير إلى تقديم قائمة بالمبيدات، بل إلى توفير إطار عمل شامل يربط بين المعرفة العلمية الأساسية والتطبيق العملي في الميدان.
+                        تستند هذه الرؤية على فلسفة المكافحة المتكاملة للآفات (IPM)، التي لا تسعى للقضاء التام على الآفات، بل إلى قمع أعدادها تحت المستوى الاقتصادي الحرج،
+                        وذلك بأكثر الطرق فعالية واقتصادًا وأمانًا على البيئة وصحة الإنسان.
+                    </p>
+                </div>
+                
+                <p>
+                    يمثل الفهم الشامل للمهندس الزراعي لآليات أضرار الحشرات وخصائص المبيدات المختلفة، سواء كانت حيوية أو كيميائية، الأساس الذي يبنى عليه أي قرار رش ناجح.
+                    فبدلًا من التعامل مع المبيد كحل سحري، يتيح هذا الفهم للمهندس اختيار الأداة المناسبة للمشكلة المحددة، مما يزيد من كفاءة المكافحة، ويقلل من التكاليف، ويحد من الآثار السلبية على المدى الطويل.
+                </p>
+                
+                <!-- البطاقات التفاعلية -->
+                <div class="stats-container">
+                    <div class="interactive-card" onclick="showSection('damages')">
+                        <div class="card-icon"><i class="fas fa-bug"></i></div>
+                        <div class="card-title">أضرار الحشرات</div>
+                        <div class="card-content">أنماط الإصابة وطرق المكافحة</div>
+                    </div>
+                    <div class="interactive-card" onclick="showSection('biological')">
+                        <div class="card-icon"><i class="fas fa-leaf"></i></div>
+                        <div class="card-title">المبيدات الحيوية</div>
+                        <div class="card-content">حلول مستدامة من الطبيعة</div>
+                    </div>
+                    <div class="interactive-card" onclick="showSection('chemical')">
+                        <div class="card-icon"><i class="fas fa-flask"></i></div>
+                        <div class="card-title">المبيدات الكيميائية</div>
+                        <div class="card-content">خصائص وسمية وتأثير</div>
+                    </div>
+                    <div class="interactive-card" onclick="showSection('challenges')">
+                        <div class="card-icon"><i class="fas fa-tasks"></i></div>
+                        <div class="card-title">التحديات العملية</div>
+                        <div class="card-content">مقاومة الحشرات وإدارة الاستخدام</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- الفصل الأول: مدخل إلى أضرار الحشرات وطرق مكافحتها غير الكيميائية -->
+            <div class="content-card fade-in" id="damages">
+                <h2 class="chapter-title">
+                    <i class="fas fa-bug"></i> الفصل الأول: مدخل إلى أضرار الحشرات وطرق مكافحتها غير الكيميائية
+                </h2>
+                
+                <!-- الأضرار الاقتصادية وأنماط إصابة الحشرات -->
+                <div class="section">
+                    <h3 class="section-title">
+                        <i class="fas fa-chart-pie"></i> الأضرار الاقتصادية وأنماط إصابة الحشرات
+                    </h3>
+                    
+                    <p>
+                        تتعدد طرق إلحاق الحشرات الضرر بالمحاصيل الزراعية، ويُعد فهم هذه الأنماط هو الخطوة الأولى في وضع خطة مكافحة ناجحة.
+                    </p>
+                    
+                    <!-- الأكورديون -->
+                    <div class="accordion">
+                        <div class="accordion-item">
+                            <div class="accordion-header" onclick="toggleAccordion(this)">
+                                <span>الحشرات القارضة (Chewing Insects)</span>
+                                <i class="fas fa-chevron-down accordion-icon"></i>
+                            </div>
+                            <div class="accordion-content">
+                                <div class="accordion-body">
+                                    <p>
+                                        تعمل هذه الحشرات على تدمير أجزاء النبات بشكل مباشر عن طريق القضم. على سبيل المثال، تؤدي دودة ورق القطن إلى قرض الأوراق،
+                                        مما يقلل من قدرة النبات على التمثيل الضوئي وبالتالي يحد من نموه. كما يمكن أن تقرض السيقان فتضعف البنية الهيكلية للنبات وتجعله عرضة للسقوط.
+                                        أما التغذية على الثمار فتتسبب في انخفاض جودة المحصول وقيمته التجارية.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="accordion-item">
+                            <div class="accordion-header" onclick="toggleAccordion(this)">
+                                <span>الحشرات الثاقبة الماصة (Piercing-Sucking Insects)</span>
+                                <i class="fas fa-chevron-down accordion-icon"></i>
+                            </div>
+                            <div class="accordion-content">
+                                <div class="accordion-body">
+                                    <p>
+                                        تمتلك هذه الحشرات أجزاء فم متخصصة لامتصاص العصارة النباتية. تؤدي إصابة النباتات بهذه الحشرات إلى اصفرارها وتجعدها.
+                                        علاوة على ذلك، تُعد هذه الحشرات ناقلات للفيروسات من المحاصيل المصابة إلى السليمة. ومن الأضرار الأخرى إفرازها لمادة سكرية لزجة تُعرف باسم "الندوة العسلية"،
+                                        التي تُغطي سطح الأوراق وتعيق عملية التمثيل الضوئي، كما تساعد في نمو الفطريات.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="accordion-item">
+                            <div class="accordion-header" onclick="toggleAccordion(this)">
+                                <span>حشرات التربة (Soil-dwelling Insects)</span>
+                                <i class="fas fa-chevron-down accordion-icon"></i>
+                            </div>
+                            <div class="accordion-content">
+                                <div class="accordion-body">
+                                    <p>
+                                        تتغذى يرقات هذه الحشرات على الجذور أو الأجزاء السفلية للنباتات، مما يؤدي إلى ذبولها وموتها، وتُعد اليرقات والدودة السلكية من الأمثلة الشائعة.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="accordion-item">
+                            <div class="accordion-header" onclick="toggleAccordion(this)">
+                                <span>الحشرات الناقلة للأمراض (Disease-transmitting Insects)</span>
+                                <i class="fas fa-chevron-down accordion-icon"></i>
+                            </div>
+                            <div class="accordion-content">
+                                <div class="accordion-body">
+                                    <p>
+                                        تتخصص بعض الحشرات في نقل مسببات الأمراض النباتية مثل الفيروسات والبكتيريا والفطريات، مما يتسبب في خسائر فادحة في الإنتاج.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="practical-value">
+                        <div class="practical-value-title">
+                            <i class="fas fa-lightbulb"></i> القيمة العملية للمهندس الزراعي
+                        </div>
+                        <p>
+                            إن التشخيص الدقيق لنوع الضرر في الحقل يُمكّن المهندس الزراعي من تحديد الآفة المسؤولة بدقة، مما يؤدي إلى اتخاذ قرار مستهدف وفعال في عملية المكافحة.
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- طرق المكافحة الوقائية والزراعية -->
+                <div class="section">
+                    <h3 class="section-title">
+                        <i class="fas fa-shield-alt"></i> طرق المكافحة الوقائية والزراعية
+                    </h3>
+                    
+                    <p>
+                        يُمثل الفهم العملي للمكافحة الوقائية والزراعية خط الدفاع الأول في استراتيجية المكافحة المتكاملة.
+                        تهدف هذه الطرق إلى منع وصول الآفات إلى مستويات ضارة اقتصاديًا، مما يقلل الحاجة إلى التدخلات الكيميائية المكلفة والمضرة.
+                    </p>
+                    
+                    <!-- البطاقات التفاعلية -->
+                    <div class="interactive-card">
+                        <div class="card-title">
+                            <i class="fas fa-sync-alt"></i> الدورة الزراعية (Crop Rotation)
+                        </div>
+                        <div class="card-content">
+                            <p>
+                                تُعد من أهم الطرق الوقائية، حيث يتم زراعة أنواع مختلفة من المحاصيل في نفس المنطقة من موسم لآخر لتجنب تكرار زراعة محاصيل من نفس العائلة العلمية.
+                                تساهم هذه العملية في كسر دورة حياة الآفة، التي قد تبقى كامنة في التربة من المواسم السابقة.
+                            </p>
+                            <p>
+                                <strong>مثال:</strong> زراعة البرسيم بعد محصول البطاطس يمكن أن يقلل من أعداد خنفساء البطاطس.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="interactive-card">
+                        <div class="card-title">
+                            <i class="fas fa-broom"></i> النظافة الزراعية (Sanitation)
+                        </div>
+                        <div class="card-content">
+                            <p>
+                                تشمل إزالة بقايا النباتات والأعشاب الضارة بانتظام، والحفاظ على نظافة الأدوات الزراعية وتعقيمها.
+                                تساعد هذه الممارسات في إزالة الأماكن التي قد تختبئ فيها الآفات أو تتكاثر.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="interactive-card">
+                        <div class="card-title">
+                            <i class="fas fa-seedling"></i> اختيار الأصناف المقاومة (Resistant Varieties)
+                        </div>
+                        <div class="card-content">
+                            <p>
+                                يُنصح باختيار وزراعة أصناف نباتية تمتلك مقاومة طبيعية ضد آفات معينة.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="interactive-card">
+                        <div class="card-title">
+                            <i class="fas fa-spa"></i> الزراعة المصاحبة (Companion Planting)
+                        </div>
+                        <div class="card-content">
+                            <p>
+                                يتم فيها زراعة نباتات ذات خصائص طاردة للآفات (مثل النعناع والريحان) أو نباتات جاذبة للحشرات النافعة (مثل الآذريون) إلى جانب المحصول الرئيسي.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- المكافحة الحيوية والميكانيكية -->
+                <div class="section">
+                    <h3 class="section-title">
+                        <i class="fas fa-dove"></i> المكافحة الحيوية والميكانيكية
+                    </h3>
+                    
+                    <p>
+                        تُعد هذه الأساليب جزءًا أساسيًا من المكافحة المتكاملة، حيث تستخدم آليات طبيعية للسيطرة على الآفات.
+                    </p>
+                    
+                    <!-- الأكورديون -->
+                    <div class="accordion">
+                        <div class="accordion-item">
+                            <div class="accordion-header" onclick="toggleAccordion(this)">
+                                <span>المكافحة الحيوية (Biological Control)</span>
+                                <i class="fas fa-chevron-down accordion-icon"></i>
+                            </div>
+                            <div class="accordion-content">
+                                <div class="accordion-body">
+                                    <p>
+                                        تعتمد على استخدام الأعداء الطبيعيين للآفات، مثل المفترسات (مثل حشرة أبي العيد وأسد المن) والطفيليات.
+                                        تتغذى هذه الكائنات على الآفات الضارة، مما يؤدي إلى تقليل أعدادها بشكل فعال. يمكن أيضًا استخدام الفطريات والبكتيريا الممرضة للحشرات.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="accordion-item">
+                            <div class="accordion-header" onclick="toggleAccordion(this)">
+                                <span>المكافحة الميكانيكية (Mechanical Control)</span>
+                                <i class="fas fa-chevron-down accordion-icon"></i>
+                            </div>
+                            <div class="accordion-content">
+                                <div class="accordion-body">
+                                    <p>
+                                        تشمل الإزالة اليدوية للحشرات، واستخدام المصائد اللاصقة، والضوئية التي تجذب الحشرات الليلية، أو المصائد الغذائية المستخدمة لجذب ذباب الفاكهة.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="practical-value">
+                        <div class="practical-value-title">
+                            <i class="fas fa-lightbulb"></i> القيمة العملية للمهندس الزراعي
+                        </div>
+                        <p>
+                            يُبرز الفهم العميق لأهمية هذه الطرق غير الكيميائية أن إدارة الآفات ليست مجرد رش، بل هي عملية تتطلب التخطيط والمراقبة المستمرة،
+                            مما يساهم في تقليل التكاليف وزيادة الربحية على المدى الطويل.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- الفصل الثاني: المبيدات الحيوية - من الطبيعة إلى الحلول المستدامة -->
+            <div class="content-card fade-in" id="biological">
+                <h2 class="chapter-title">
+                    <i class="fas fa-leaf"></i> الفصل الثاني: المبيدات الحيوية - من الطبيعة إلى الحلول المستدامة
+                </h2>
+                
+                <p>
+                    تُشكل المبيدات الحيوية محورًا أساسيًا في برامج المكافحة المتكاملة للآفات (IPM) نظرًا لخصائصها الفريدة التي تجمع بين الفعالية والأمان البيئي.
+                    تُشتق هذه المبيدات من مصادر طبيعية مثل النباتات، الحيوانات، أو الكائنات الدقيقة، وتتميز بأنها أكثر انتقائية وأقل سمية للكائنات غير المستهدفة.
+                </p>
+                
+                <!-- مبيدات الكائنات الدقيقة -->
+                <div class="section">
+                    <h3 class="section-title">
+                        <i class="fas fa-bacteria"></i> مبيدات الكائنات الدقيقة
+                    </h3>
+                    
+                    <p>
+                        تُعد المبيدات الميكروبية التي تعتمد على البكتيريا والفطور والفيروسات من أهم أنواع المبيدات الحيوية.
+                    </p>
+                    
+                    <div class="interactive-card">
+                        <div class="card-title">
+                            <i class="fas fa-virus"></i> باكتيريا Bacillus thuringiensis (Bt)
+                        </div>
+                        <div class="card-content">
+                            <p>
+                                تُعد هذه البكتيريا من أشهر المبيدات الحيوية، حيث تنتج سمومًا بروتينية تقتل أنواعًا محددة من الحشرات، خصوصًا يرقات حرشفيات الأجنحة.
+                                تُعد هذه السموم غير ضارة بالبشر والحيوانات والملقحات، مما يجعلها خيارًا مثاليًا للحفاظ على التوازن البيئي في الحقل.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- المبيدات الحيوية النباتية والحيوانية -->
+                <div class="section">
+                    <h3 class="section-title">
+                        <i class="fas fa-tree"></i> المبيدات الحيوية النباتية والحيوانية
+                    </h3>
+                    
+                    <p>
+                        تُستخلص هذه المبيدات من مصادر طبيعية وتعمل بآليات فريدة:
+                    </p>
+                    
+                    <div class="interactive-card">
+                        <div class="card-title">
+                            <i class="fas fa-seedling"></i> مركبات النيم (Neem)
+                        </div>
+                        <div class="card-content">
+                            <p>
+                                تُستخرج من بذور شجرة النيم. تحتوي على مركب الأزادراختين الذي يعمل كطارد للحشرات، ومضاد للتغذية، ومثبط للنمو.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="interactive-card">
+                        <div class="card-title">
+                            <i class="fas fa-fish"></i> الشيتوزان (Chitosan)
+                        </div>
+                        <div class="card-content">
+                            <p>
+                                يُشتق من الهيكل الخارجي للقشريات (مثل الروبيان)، ويستخدم كمضاد للفطريات، حيث يوقف تكاثرها ويُعزز من مناعة النبات.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="interactive-card">
+                        <div class="card-title">
+                            <i class="fas fa-mountain"></i> الأرض الدياتومية (Diatomaceous Earth)
+                        </div>
+                        <div class="card-content">
+                            <p>
+                                تتكون من بقايا متحجرة لكائنات بحرية، وتعمل على تجفيف الحشرات عن طريق خدش الطبقة الشمعية الواقية على جسمها.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- المواد الكيميائية البيولوجية -->
+                <div class="section">
+                    <h3 class="section-title">
+                        <i class="fas fa-flask"></i> المواد الكيميائية البيولوجية (Semiochemicals)
+                    </h3>
+                    
+                    <p>
+                        تُعد هذه المركبات من الحلول المتقدمة التي تستهدف سلوك الحشرات بدلًا من قتلها مباشرة:
+                    </p>
+                    
+                    <!-- الأكورديون -->
+                    <div class="accordion">
+                        <div class="accordion-item">
+                            <div class="accordion-header" onclick="toggleAccordion(this)">
+                                <span>الفيرمونات (Pheromones)</span>
+                                <i class="fas fa-chevron-down accordion-icon"></i>
+                            </div>
+                            <div class="accordion-content">
+                                <div class="accordion-body">
+                                    <p>
+                                        هي مواد كيميائية تُفرزها الحشرات للتواصل بين أفراد النوع الواحد، وخاصة لجذب شريك التزاوج.
+                                        يُمكن للمهندس الزراعي استخدامها في:
+                                    </p>
+                                    <ul class="custom-list">
+                                        <li><strong>مراقبة الآفات:</strong> وضع مصائد فيرمونية لجذب الذكور، مما يسمح بتحديد وجود الآفة وحجم الإصابة بدقة، واتخاذ قرار المكافحة في الوقت المناسب.</li>
+                                        <li><strong>التحكم في الأعداد:</strong> استخدام تقنية "إرباك التزاوج" التي تعتمد على إطلاق كميات كبيرة من الفيرمونات الجنسية في الحقل لتشويش قدرة الذكور على العثور على الإناث، مما يمنع التزاوج ويقلل أعداد الأجيال اللاحقة.</li>
+                                    </ul>
+                                    <p>
+                                        تتميز الفيرمونات بأمانها البيئي التام وفعاليتها العالية في استهداف نوع واحد من الآفات دون التأثير على الكائنات النافعة.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="accordion-item">
+                            <div class="accordion-header" onclick="toggleAccordion(this)">
+                                <span>منظمات نمو الحشرات (IGRs)</span>
+                                <i class="fas fa-chevron-down accordion-icon"></i>
+                            </div>
+                            <div class="accordion-content">
+                                <div class="accordion-body">
+                                    <p>
+                                        هي مبيدات غير تقليدية تتداخل مع دورة حياة الحشرة، وتُعد بديلًا آمنًا للمبيدات التقليدية.
+                                        تعمل هذه المنظمات بآليات فريدة:
+                                    </p>
+                                    <ul class="custom-list">
+                                        <li><strong>مثبطات تصنيع الكيتين (Chitin Synthesis Inhibitors):</strong> تمنع تكوين الكيتين، وهو المكون الأساسي للجلد الخارجي للحشرات.
+                                        وبدون الكيتين، تفشل الحشرة في إتمام عملية الانسلاخ وبالتالي تموت. يُعد مبيد ديفلوبينزورون (Diflubenzuron) مثالًا على ذلك.</li>
+                                        <li><strong>مشابهات هرمون الحداثة (Juvenile Hormone Analogs):</strong> تُقلد هذه المركبات تأثير هرمون الحداثة الطبيعي، مما يمنع الحشرة من التحول من مرحلة اليرقة إلى مرحلة الحشرة الكاملة، وبالتالي تفشل في إتمام دورة حياتها.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="practical-value">
+                        <div class="practical-value-title">
+                            <i class="fas fa-lightbulb"></i> القيمة العملية للمهندس الزراعي
+                        </div>
+                        <p>
+                            إن الفائدة الرئيسية للمبيدات الحيوية تكمن في "الاستهداف الانتقائي". فبينما تقتل المبيدات الكيميائية التقليدية الحشرات النافعة والملقحات،
+                            تعمل المبيدات الحيوية بآليات خاصة تستهدف الآفات فقط. هذا الأمر يساهم في الحفاظ على التوازن البيئي في الحقل، ويُقلل من الاعتماد على الرش الكيميائي المتكرر على المدى الطويل،
+                            ويضمن استمرارية دور الملقحات الضرورية لإنتاج المحاصيل.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- الفصل الثالث: المبيدات الكيميائية التقليدية - خصائص وسمية وتأثير -->
+            <div class="content-card fade-in" id="chemical">
+                <h2 class="chapter-title">
+                    <i class="fas fa-flask"></i> الفصل الثالث: المبيدات الكيميائية التقليدية - خصائص وسمية وتأثير
+                </h2>
+                
+                <p>
+                    رغم التوجه نحو الحلول الحيوية، تظل المبيدات الكيميائية أداة حاسمة في إدارة الآفات، خاصة في حالات الإصابات الشديدة.
+                    يجب على المهندس الزراعي فهم خصائص كل فئة من هذه المبيدات وآلية تأثيرها للحد من المخاطر وتحقيق أفضل النتائج.
+                </p>
+                
+                <!-- الجدول التفاعلي -->
+                <table class="custom-table">
+                    <thead>
+                        <tr>
+                            <th>فئة المبيد</th>
+                            <th>أمثلة شائعة</th>
+                            <th>آلية التأثير</th>
+                            <th>السمية للثدييات</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>الكلور العضوية</td>
+                            <td>DDT، كلوردان، أندرين</td>
+                            <td>تؤثر على الجهاز العصبي؛ قابلة للتراكم البيولوجي</td>
+                            <td>عالية، وتسبب آثارًا مزمنة (سرطان، اضطرابات عصبية)</td>
+                        </tr>
+                        <tr>
+                            <td>الفوسفور العضوية</td>
+                            <td>ملاثيون، باراثيون، ديازينون</td>
+                            <td>تثبط إنزيم أستيل كولين إستراز (AChE)</td>
+                            <td>عالية، ولكنها أكثر قابلية للتحلل من الكلور العضوية</td>
+                        </tr>
+                        <tr>
+                            <td>الكربامات العضوية</td>
+                            <td>كارباريل</td>
+                            <td>تثبط إنزيم أستيل كولين إستراز (AChE)</td>
+                            <td>منخفضة إلى متوسطة، أسهل في التخلص منها في الجسم</td>
+                        </tr>
+                        <tr>
+                            <td>البيروثرويد المصنعة</td>
+                            <td>بيرميثرين، دلتامثرين</td>
+                            <td>تؤثر على قنوات الصوديوم العصبية</td>
+                            <td>منخفضة نسبيًا</td>
+                        </tr>
+                        <tr>
+                            <td>النيونيكوتينويدات</td>
+                            <td>إيميداكلوبرايد، ثياميثوكسام</td>
+                            <td>تحاكي النيكوتين وتنشط مستقبلات الأستيل كولين النيكوتينية</td>
+                            <td>منخفضة نسبيًا، انتقائية للحشرات</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <!-- الأكورديون -->
+                <div class="accordion">
+                    <div class="accordion-item">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            <span>مبيدات الكلور العضوية</span>
+                            <i class="fas fa-chevron-down accordion-icon"></i>
+                        </div>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <p>
+                                    تُعد هذه المبيدات من أقدم الفئات المستخدمة، مثل الـ DDT والكلوردان، التي كان لها دور تاريخي في مكافحة الآفات الزراعية والناقلة للأمراض.
+                                    تتميز هذه المركبات بخصائص فيزيائية وكيميائية تجعلها شديدة الثبات في البيئة، وذات قدرة عالية على التراكم البيولوجي في الأنسجة الدهنية للكائنات الحية.
+                                </p>
+                                <p>
+                                    هذه القدرة التراكمية هي السبب الرئيسي في مخاطرها الصحية والبيئية، حيث تُظهر الدراسات وجود روابط بين التعرض لهذه المركبات وزيادة خطر الإصابة بالسرطانات
+                                    (مثل سرطان الدم، الدماغ، والثدي) والاضطرابات العصبية والإنجابية. نتيجة لذلك، تم حظر معظم هذه المركبات عالميًا بموجب اتفاقية ستوكهولم للملوثات العضوية الثابتة.
+                                </p>
+                                <div class="practical-value">
+                                    <div class="practical-value-title">
+                                        <i class="fas fa-lightbulb"></i> القيمة العملية للمهندس الزراعي
+                                    </div>
+                                    <p>
+                                        يُعد فهم المهندس الزراعي لهذه المخاطر أمرًا ضروريًا للتعامل بحذر مع أي مخزون قديم غير صالح للاستخدام.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="accordion-item">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            <span>مبيدات الفوسفور العضوية</span>
+                            <i class="fas fa-chevron-down accordion-icon"></i>
+                        </div>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <p>
+                                    تُعد هذه الفئة من أكثر المبيدات شيوعًا حاليًا. تعمل عن طريق تثبيط نشاط إنزيم أستيل كولين إستراز (AChE) في الجهاز العصبي للحشرات.
+                                    يؤدي هذا التثبيط إلى تراكم الناقل العصبي أستيل كولين، مما يسبب فرط استثارة الأعصاب والشلل والموت.
+                                </p>
+                                <p>
+                                    تتميز هذه المبيدات بأنها أكثر قابلية للتحلل في الماء مقارنة بالكلور العضوية، وبالتالي لا تتراكم بنفس القدر في الأنسجة الدهنية.
+                                    ومع ذلك، فهي ذات سمية عالية للإنسان والحيوان، مما يتطلب الحذر الشديد عند التعامل معها.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="accordion-item">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            <span>مبيدات البيروثرويد المصنعة</span>
+                            <i class="fas fa-chevron-down accordion-icon"></i>
+                        </div>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <p>
+                                    تُشتق هذه المبيدات من زهرة الأقحوان وتُعد من المجموعات الفعالة والآمنة نسبيًا.
+                                    تعمل مبيدات البيروثرويد على قنوات الصوديوم في أغشية الخلايا العصبية، مما يسبب فرط الاستثارة، والشلل، ومن ثم موت الحشرة.
+                                </p>
+                                <p>
+                                    تتميز هذه المبيدات بـ "الأثر الصاعق" السريع (Knockdown effect)، وفعاليتها الممتدة، ومقاومتها للغسيل بالمياه، مما يجعلها فعالة في مكافحة الحشرات الطائرة والزاحفة.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="accordion-item">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            <span>مبيدات النيكوتينات المصنعة (النيونيكوتينويدات)</span>
+                            <i class="fas fa-chevron-down accordion-icon"></i>
+                        </div>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <p>
+                                    تُعد هذه الفئة من أحدث المبيدات وأكثرها استخدامًا على مستوى العالم.
+                                    تعمل عن طريق محاكاة النيكوتين والتفاعل مع مستقبلات الأستيل كولين النيكوتينية في الجهاز العصبي للحشرات، مما يسبب شللًا وموتًا.
+                                </p>
+                                <p>
+                                    تتميز هذه المبيدات بانتقائية عالية، حيث تُظهر ارتباطًا أقوى بمستقبلات الحشرات مقارنة بمستقبلات الثدييات، مما يقلل من مخاطرها السمية على الإنسان والحيوان.
+                                    تُستخدم هذه المبيدات على نطاق واسع لمكافحة الحشرات الثاقبة الماصة مثل المن والذبابة البيضاء.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- الفصل الرابع: تحديات وإدارة الاستخدام العملي للمبيدات -->
+            <div class="content-card fade-in" id="challenges">
+                <h2 class="chapter-title">
+                    <i class="fas fa-tasks"></i> الفصل الرابع: تحديات وإدارة الاستخدام العملي للمبيدات
+                </h2>
+                
+                <p>
+                    يُعد فهم خصائص المبيدات أمرًا حيويًا، ولكن الأهم هو كيفية تطبيق هذا الفهم في إدارة الحقل.
+                    يواجه المهندس الزراعي تحديين رئيسيين: مقاومة الحشرات، والحاجة إلى خلط المبيدات بفعالية وأمان.
+                </p>
+                
+                <!-- مقاومة الحشرات للمبيدات -->
+                <div class="section">
+                    <h3 class="section-title">
+                        <i class="fas fa-shield-virus"></i> مقاومة الحشرات للمبيدات
+                    </h3>
+                    
+                    <p>
+                        تُعرّف مقاومة المبيدات بأنها قدرة مجموعة من الحشرات على تحمل جرعة مبيد كانت قاتلة لأفرادها في الأجيال السابقة.
+                        تنشأ هذه الظاهرة نتيجة ضغط الانتخاب الطبيعي الناتج عن الاستخدام المتكرر وغير المدروس للمبيدات.
+                    </p>
+                    
+                    <!-- الأكورديون -->
+                    <div class="accordion">
+                        <div class="accordion-item">
+                            <div class="accordion-header" onclick="toggleAccordion(this)">
+                                <span>آليات المقاومة البيولوجية</span>
+                                <i class="fas fa-chevron-down accordion-icon"></i>
+                            </div>
+                            <div class="accordion-content">
+                                <div class="accordion-body">
+                                    <ul class="numbered-list">
+                                        <li>
+                                            <strong>المقاومة الأيضية:</strong> تزيد الحشرة من قدرة جسمها على تفكيك أو إزالة سمية المبيد بسرعة أكبر من الحشرات الحساسة،
+                                            وذلك بإنتاج كميات أكبر من الإنزيمات الهاضمة.
+                                        </li>
+                                        <li>
+                                            <strong>المقاومة السلوكية:</strong> تتجنب الحشرة التعرض للمبيد عن طريق تغيير سلوكها.
+                                        </li>
+                                        <li>
+                                            <strong>مقاومة الاختراق:</strong> تزيد الحشرة من سماكة الطبقة الخارجية (الكيوتيكل)، مما يُبطئ من نفاذ المبيد إلى داخل جسمها.
+                                        </li>
+                                    </ul>
+                                    <p>
+                                        تُعد المقاومة الأيضية من أكثر أنواع المقاومة شيوعًا، وتُظهر أن الحشرات يمكنها تطوير مقاومة لمركبات مختلفة إذا كانت تعمل بآلية عمل متشابهة.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="accordion-item">
+                            <div class="accordion-header" onclick="toggleAccordion(this)">
+                                <span>استراتيجيات تأخير المقاومة</span>
+                                <i class="fas fa-chevron-down accordion-icon"></i>
+                            </div>
+                            <div class="accordion-content">
+                                <div class="accordion-body">
+                                    <p>
+                                        لمنع تطور المقاومة، يجب على المهندس الزراعي تطبيق استراتيجيات متقدمة:
+                                    </p>
+                                    <ul class="numbered-list">
+                                        <li>
+                                            <strong>تناوب المبيدات (Rotation):</strong> يجب استخدام مبيدات من فئات كيميائية مختلفة، تعمل بآليات عمل متباينة،
+                                            وذلك لتجنب تعريض الأجيال المتعاقبة لنفس المادة الفعالة بشكل مستمر.
+                                        </li>
+                                        <li>
+                                            <strong>خلط المبيدات (Mixture):</strong> يمكن خلط مبيدين من مجموعتين كيميائيتين مختلفتين، مثل مبيد فوسفوري عضوي مع مبيد بيروثرويدي،
+                                            لزيادة الفعالية وتأخير ظهور المقاومة.
+                                        </li>
+                                        <li>
+                                            <strong>التطبيق في المرحلة الحساسة:</strong> يجب رش المبيد في المرحلة الحيوية الأكثر حساسية للحشرة، مثل مرحلة اليرقات،
+                                            حيث تكون أقل قدرة على تحمل المبيدات.
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- قواعد وإرشادات خلط المبيدات في الحقل -->
+                <div class="section">
+                    <h3 class="section-title">
+                        <i class="fas fa-flask"></i> قواعد وإرشادات خلط المبيدات في الحقل
+                    </h3>
+                    
+                    <p>
+                        يُعد خلط المبيدات عملية يقوم بها المزارعون بهدف مكافحة أكثر من آفة في رشة واحدة أو لزيادة فعالية المكافحة اقتصاديًا.
+                        ومع ذلك، قد يؤدي الخلط الخاطئ إلى نتائج عكسية خطيرة، تشمل انخفاض الفعالية، وتسمم النبات، وانسداد الفوهات، وتلف معدات الرش.
+                    </p>
+                    
+                    <p>
+                        لضمان نجاح عملية الخلط، يجب الالتزام بقواعد التوافق الكيميائي والفيزيائي:
+                    </p>
+                    
+                    <!-- الأكورديون -->
+                    <div class="accordion">
+                        <div class="accordion-item">
+                            <div class="accordion-header" onclick="toggleAccordion(this)">
+                                <span>التوافق الكيميائي</span>
+                                <i class="fas fa-chevron-down accordion-icon"></i>
+                            </div>
+                            <div class="accordion-content">
+                                <div class="accordion-body">
+                                    <p>
+                                        يعني عدم تفاعل المواد الفعالة مع بعضها البعض. يُنصح بإجراء "اختبار المرطبان" (JarTest) قبل الرش بكميات كبيرة.
+                                        يتم ذلك بخلط كميات صغيرة من المبيدات بنفس التركيزات للتأكد من عدم حدوث ترسيب، أو فصل، أو ارتفاع في درجة الحرارة.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="accordion-item">
+                            <div class="accordion-header" onclick="toggleAccordion(this)">
+                                <span>التوافق الفيزيائي</span>
+                                <i class="fas fa-chevron-down accordion-icon"></i>
+                            </div>
+                            <div class="accordion-content">
+                                <div class="accordion-body">
+                                    <p>
+                                        يتعلق بقدرة مستحضرات المبيدات المختلفة على الامتزاج في محلول واحد. لتجنب التكتل أو الترسيب، يجب إضافة المبيدات إلى خزان الرش بترتيب محدد بدقة.
+                                    </p>
+                                    
+                                    <!-- الجدول -->
+                                    <table class="custom-table">
+                                        <thead>
+                                            <tr>
+                                                <th>الترتيب</th>
+                                                <th>صورة مستحضر المبيد</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>1</td>
+                                                <td>مسحوق قابل للبلل (WP)</td>
+                                            </tr>
+                                            <tr>
+                                                <td>2</td>
+                                                <td>حبيبات قابلة للبلل أو الانتشار في الماء (WDG أو WG)</td>
+                                            </tr>
+                                            <tr>
+                                                <td>3</td>
+                                                <td>معلق مركز (SC)</td>
+                                            </tr>
+                                            <tr>
+                                                <td>4</td>
+                                                <td>كبسولات معلقة (CS)</td>
+                                            </tr>
+                                            <tr>
+                                                <td>5</td>
+                                                <td>مركز قابل للاستحلاب (EC)</td>
+                                            </tr>
+                                            <tr>
+                                                <td>6</td>
+                                                <td>سائل قابل للذوبان (SL)</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="practical-value">
+                        <div class="practical-value-title">
+                            <i class="fas fa-lightbulb"></i> القيمة العملية للمهندس الزراعي
+                        </div>
+                        <p>
+                            إن الفهم العميق لآليات المقاومة وقواعد الخلط ليس مجرد معرفة نظرية، بل هو انعكاس للذكاء الزراعي الذي يقلل من المخاطر البيولوجية والمالية.
+                            فبدلاً من الوقوع في حلقة مفرغة من زيادة الجرعات واستخدام مبيدات أقوى، يُمكّن هذا الفهم المهندس من كسر هذه الدورة، مما يؤدي إلى استدامة الإنتاج الزراعي وربحيته.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- الخاتمة: خارطة طريق للمهندس الزراعي في الميدان -->
+            <div class="content-card fade-in">
+                <h2 class="chapter-title">
+                    <i class="fas fa-map-marked-alt"></i> الخاتمة: خارطة طريق للمهندس الزراعي في الميدان
+                </h2>
+                
+                <p>
+                    يُظهر التحليل الشامل للمواضيع المذكورة أن فعالية المهندس الزراعي لا تُقاس فقط بقدرته على القضاء على الآفات، بل بقدرته على بناء نظام متكامل لإدارة الآفات يجمع بين المعرفة العلمية والتطبيق العملي.
+                    تُقدم هذه المعارف خارطة طريق واضحة للمهندس في الحقل:
+                </p>
+                
+                <!-- البطاقات التفاعلية -->
+                <div class="interactive-card">
+                    <div class="card-title">
+                        <i class="fas fa-shield-alt"></i> الوقاية أولًا
+                    </div>
+                    <div class="card-content">
+                        <p>
+                            يجب دائمًا البدء بالأساليب الوقائية والزراعية مثل الدورة الزراعية والنظافة الحقلية قبل اللجوء إلى أي تدخل كيميائي.
+                            هذه الخطوات هي الأساس لتقليل أعداد الآفات منذ البداية وتوفير الجهد والمال.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="interactive-card">
+                    <div class="card-title">
+                        <i class="fas fa-search"></i> التشخيص الدقيق
+                    </div>
+                    <div class="card-content">
+                        <p>
+                            قبل اتخاذ أي قرار، يجب تحديد نوع الآفة، ونمط ضررها، والمرحلة الحيوية التي تمر بها.
+                            هذا التشخيص هو ما يُحدد الأداة المناسبة للمكافحة، سواء كانت حيوية أو كيميائية.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="interactive-card">
+                    <div class="card-title">
+                        <i class="fas fa-brain"></i> الاختيار الذكي
+                    </div>
+                    <div class="card-content">
+                        <p>
+                            يُفضل دائمًا البدء بالمبيدات الحيوية والمنتقاة، مثل الفيرمونات ومنظمات نمو الحشرات (IGRs)، نظرًا لفعاليتها العالية وأمانها على البيئة والكائنات النافعة.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="interactive-card">
+                    <div class="card-title">
+                        <i class="fas fa-user-shield"></i> الاستخدام المسؤول
+                    </div>
+                    <div class="card-content">
+                        <p>
+                            عند الحاجة لاستخدام المبيدات الكيميائية، يجب اختيار الفئة الأقل خطورة والأكثر فعالية، مع الالتزام الصارم بالجرعات الموصى بها وقواعد السلامة.
+                            كما يجب فهم قواعد خلط المبيدات وتطبيقها بدقة لتجنب الخسائر المالية والبيولوجية.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="interactive-card">
+                    <div class="card-title">
+                        <i class="fas fa-eye"></i> المراقبة المستمرة
+                    </div>
+                    <div class="card-content">
+                        <p>
+                            إن متابعة الحقل بعد عملية المكافحة أمر ضروري لتقييم فعالية الرش وتحديد الحاجة لأي تدخلات مستقبلية.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="practical-value">
+                    <div class="practical-value-title">
+                        <i class="fas fa-lightbulb"></i> خلاصة القول
+                    </div>
+                    <p>
+                        وفي الختام، فإن المهندس الزراعي ليس مجرد منفذ، بل هو حارس للبيئة وحامي للإنتاجية.
+                        يُمثل تطبيق هذه المعارف والممارسات أساسًا لضمان استدامة الأمن الغذائي والربحية الزراعية للأجيال القادمة.
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- صفحة الاختبار -->
+        <div id="quiz-page" class="content-page">
+            <div class="content-card fade-in">
+                <h2>اختبار الأهمية الاستراتيجية لأسس المبيدات الزراعية</h2>
+                <p style="margin: 20px 0; line-height: 1.8; font-size: 1.1rem;">
+                    اختبر معرفتك في الأهمية الاستراتيجية لأسس المبيدات الزراعية من خلال هذا الاختبار الاحترافي المكون من 20 سؤالاً متعدد الخيارات.
+                </p>
+                <div style="background: var(--light-bg); padding: 20px; border-radius: 10px; margin: 20px 0;">
+                    <h3 style="color: var(--primary-color); margin-bottom: 10px;">معلومات الاختبار:</h3>
+                    <ul class="custom-list">
+                        <li>عدد الأسئلة: 20 سؤال</li>
+                        <li>نوع الأسئلة: اختيار من متعدد</li>
+                        <li>مدة الاختبار: 5 دقائق</li>
+                        <li>يجب الإجابة على جميع الأسئلة</li>
+                    </ul>
+                </div>
+                <button class="start-btn" onclick="startQuiz()">
+                    <i class="fas fa-play"></i> بدء الاختبار
+                </button>
+            </div>
+            
+            <div id="quiz-container" class="quiz-container content-card" style="display: none;">
+                <div class="quiz-header">
+                    <div class="timer">
+                        <i class="fas fa-clock"></i>
+                        <span id="timer">05:00</span>
+                    </div>
+                    <div class="progress-container">
+                        <div class="progress-bar">
+                            <div class="progress" id="progress"></div>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin-top: 5px;">
+                            <span>السؤال <span id="current-question">1</span> من 20</span>
+                            <span id="progress-percentage">5%</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="question-container">
+                    <div class="question" id="question-text"></div>
+                    <div class="options" id="options-container"></div>
+                </div>
+                
+                <div class="quiz-navigation">
+                    <button class="nav-btn" id="prev-btn" onclick="previousQuestion()" disabled>
+                        <i class="fas fa-chevron-right"></i> السابق
+                    </button>
+                    <button class="nav-btn" id="next-btn" onclick="nextQuestion()">
+                        التالي <i class="fas fa-chevron-left"></i>
+                    </button>
+                </div>
+                
+                <button class="nav-btn submit-btn" id="submit-btn" onclick="submitQuiz()" style="display: none;">
+                    <i class="fas fa-paper-plane"></i> تسليم الاختبار
+                </button>
+            </div>
+            
+            <div id="results-container" class="results-container content-card" style="display: none;">
+                <div class="results-header">
+                    <h2 class="results-title">نتيجة الاختبار</h2>
+                    <div class="score" id="score"></div>
+                    <p id="score-message"></p>
+                </div>
+                
+                <div class="results-details">
+                    <div class="result-item">
+                        <div class="result-value correct" id="correct-count">0</div>
+                        <div class="result-label">إجابات صحيحة</div>
+                    </div>
+                    <div class="result-item">
+                        <div class="result-value incorrect" id="incorrect-count">0</div>
+                        <div class="result-label">إجابات خاطئة</div>
+                    </div>
+                    <div class="result-item">
+                        <div class="result-value" id="percentage">0%</div>
+                        <div class="result-label">النسبة المئوية</div>
+                    </div>
+                </div>
+                
+                <div class="review-container">
+                    <h3 class="review-title">مراجعة الإجابات</h3>
+                    <div id="review-items"></div>
+                </div>
+                
+                <button class="nav-btn restart-btn" onclick="restartQuiz()">
+                    <i class="fas fa-redo"></i> إعادة الاختبار
+                </button>
+            </div>
+        </div>
+        
+        <!-- زر التمرير للأعلى -->
+        <div class="scroll-top" id="scroll-top" onclick="scrollToTop()">
+            <i class="fas fa-arrow-up"></i>
+        </div>
+    </div>
+
+    <script>
+        // بيانات الأسئلة
+        const questions = [
+            {
+                question: "ما هو الهدف الأساسي للمكافحة المتكاملة للآفات (IPM)؟",
+                options: [
+                    "القضاء التام على جميع الآفات",
+                    "قمع أعداد الآفات تحت المستوى الاقتصادي الحرج بأكثر الطرق فعالية واقتصادًا وأمانًا",
+                    "استخدام المبيدات الكيميائية فقط",
+                    "زيادة أعداد الحشرات النافعة فقط"
+                ],
+                correctAnswer: 1,
+                explanation: "تهدف المكافحة المتكاملة للآفات (IPM) إلى قمع أعداد الآفات تحت المستوى الاقتصادي الحرج، وذلك بأكثر الطرق فعالية واقتصادًا وأمانًا على البيئة وصحة الإنسان."
+            },
+            {
+                question: "ما هي الحشرات التي تمتلك أجزاء فم متخصصة لامتصاص العصارة النباتية؟",
+                options: [
+                    "الحشرات القارضة",
+                    "الحشرات الثاقبة الماصة",
+                    "حشرات التربة",
+                    "الحشرات الناقلة للأمراض فقط"
+                ],
+                correctAnswer: 1,
+                explanation: "الحشرات الثاقبة الماصة تمتلك أجزاء فم متخصصة لامتصاص العصارة النباتية، وتؤدي إصابة النباتات بها إلى اصفرارها وتجعدها."
+            },
+            {
+                question: "ما هي أهم طرق المكافحة الوقائية والزراعية؟",
+                options: [
+                    "الرش الكيميائي فقط",
+                    "الدورة الزراعية، النظافة الزراعية، اختيار الأصناف المقاومة، والزراعة المصاحبة",
+                    "استخدام المبيدات الحيوية فقط",
+                    "المكافحة الميكانيكية فقط"
+                ],
+                correctAnswer: 1,
+                explanation: "تشمل طرق المكافحة الوقائية والزراعية: الدورة الزراعية، النظافة الزراعية، اختيار الأصناف المقاومة، والزراعة المصاحبة."
+            },
+            {
+                question: "ما هي البكتيريا الأشهر في المبيدات الحيوية؟",
+                options: [
+                    "Bacillus subtilis",
+                    "Bacillus thuringiensis (Bt)",
+                    "Escherichia coli",
+                    "Streptomyces"
+                ],
+                correctAnswer: 1,
+                explanation: "تُعد بكتيريا Bacillus thuringiensis (Bt) من أشهر المبيدات الحيوية، حيث تنتج سمومًا بروتينية تقتل أنواعًا محددة من الحشرات."
+            },
+            {
+                question: "ما هي الفيرمونات وكيف تستخدم في المكافحة؟",
+                options: [
+                    "مواد كيميائية تقتل الحشرات مباشرة",
+                    "مواد كيميائية تفرزها الحشرات للتواصل، تستخدم في مراقبة الآفات وإرباك التزاوج",
+                    "مبيدات كيميائية تقليدية",
+                    "مبيدات حيوية نباتية"
+                ],
+                correctAnswer: 1,
+                explanation: "الفيرمونات هي مواد كيميائية تفرزها الحشرات للتواصل بين أفراد النوع الواحد، وتستخدم في مراقبة الآفات وإرباك التزاوج."
+            },
+            {
+                question: "كيف تعمل مثبطات تصنيع الكيتين؟",
+                options: [
+                    "تؤثر على الجهاز الهضمي للحشرات",
+                    "تمنع تكوين الكيتين، المكون الأساسي للجلد الخارجي للحشرات",
+                    "تؤثر على الجهاز العصبي",
+                    "تقلد هرمونات الحشرات"
+                ],
+                correctAnswer: 1,
+                explanation: "تعمل مثبطات تصنيع الكيتين على منع تكوين الكيتين، وهو المكون الأساسي للجلد الخارجي للحشرات، مما يفشل الحشرة في إتمام عملية الانسلاخ."
+            },
+            {
+                question: "ما هي خاصية مبيدات الكلور العضوية التي تجعلها خطيرة؟",
+                options: [
+                    "سرعة تحللها في البيئة",
+                    "شدة ثباتها في البيئة وقدرتها على التراكم البيولوجي",
+                    "انخفاض سميةها للثدييات",
+                    "عدم تأثيرها على البيئة"
+                ],
+                correctAnswer: 1,
+                explanation: "تتميز مبيدات الكلور العضوية بشدة ثباتها في البيئة وقدرتها على التراكم البيولوجي في الأنسجة الدهنية للكائنات الحية."
+            },
+            {
+                question: "كيف تعمل مبيدات الفوسفور العضوية؟",
+                options: [
+                    "تؤثر على قنوات الصوديوم العصبية",
+                    "تثبط إنزيم أستيل كولين إستراز (AChE) في الجهاز العصبي",
+                    "تمنع تكوين الكيتين",
+                    "تحاكي النيكوتين"
+                ],
+                correctAnswer: 1,
+                explanation: "تعمل مبيدات الفوسفور العضوية عن طريق تثبيط نشاط إنزيم أستيل كولين إستراز (AChE) في الجهاز العصبي للحشرات."
+            },
+            {
+                question: "ما هي الميزة الرئيسية لمبيدات البيروثرويد المصنعة؟",
+                options: [
+                    "بطء تأثيرها",
+                    "الأثر الصاعق السريع والفعالية الممتدة",
+                    "ارتفاع سميةها للثدييات",
+                    "قلة فعاليتها"
+                ],
+                correctAnswer: 1,
+                explanation: "تتميز مبيدات البيروثرويد المصنعة بـ 'الأثر الصاعق' السريع والفعالية الممتدة، ومقاومتها للغسيل بالمياه."
+            },
+            {
+                question: "كيف تعمل مبيدات النيونيكوتينويدات؟",
+                options: [
+                    "تثبط إنزيم أستيل كولين إستراز",
+                    "تحاكي النيكوتين وتتفاعل مع مستقبلات الأستيل كولين النيكوتينية",
+                    "تؤثر على قنوات الصوديوم",
+                    "تمنع تكوين الكيتين"
+                ],
+                correctAnswer: 1,
+                explanation: "تعمل مبيدات النيونيكوتينويدات عن طريق محاكاة النيكوتين والتفاعل مع مستقبلات الأستيل كولين النيكوتينية في الجهاز العصبي للحشرات."
+            },
+            {
+                question: "ما هي مقاومة المبيدات؟",
+                options: [
+                    "قدرة مجموعة من الحشرات على تحمل جرعة مبيد كانت قاتلة لأفرادها في الأجيال السابقة",
+                    "زيادة سمية المبيد",
+                    "انخفاض فعالية المبيد بسبب سوء التخزين",
+                    "عدم تأثير المبيد على البيئة"
+                ],
+                correctAnswer: 0,
+                explanation: "تُعرّف مقاومة المبيدات بأنها قدرة مجموعة من الحشرات على تحمل جرعة مبيد كانت قاتلة لأفرادها في الأجيال السابقة."
+            },
+            {
+                question: "ما هي آلية المقاومة الأيضية؟",
+                options: [
+                    "تتجنب الحشرة التعرض للمبيد عن طريق تغيير سلوكها",
+                    "تزيد الحشرة من قدرة جسمها على تفكيك أو إزالة سمية المبيد بسرعة أكبر",
+                    "تزيد الحشرة من سماكة الطبقة الخارجية",
+                    "تقلل الحشرة من تغذيتها"
+                ],
+                correctAnswer: 1,
+                explanation: "المقاومة الأيضية هي قدرة الحشرة على زيادة قدرة جسمها على تفكيك أو إزالة سمية المبيد بسرعة أكبر من الحشرات الحساسة."
+            },
+            {
+                question: "ما هي استراتيجية تناوب المبيدات؟",
+                options: [
+                    "استخدام نفس المبيد بشكل مستمر",
+                    "استخدام مبيدات من فئات كيميائية مختلفة تعمل بآليات عمل متباينة",
+                    "زيادة جرعة المبيد",
+                    "خلط عدة مبيدات معًا"
+                ],
+                correctAnswer: 1,
+                explanation: "تستند استراتيجية تناوب المبيدات إلى استخدام مبيدات من فئات كيميائية مختلفة تعمل بآليات عمل متباينة لتجنب تعريض الأجيال المتعاقبة لنفس المادة الفعالة."
+            },
+            {
+                question: "ما هو اختبار المرطبان (JarTest)؟",
+                options: [
+                    "اختبار لقياس سمية المبيد",
+                    "اختبار للتأكد من التوافق الكيميائي بين المبيدات قبل الخلط",
+                    "اختبار لقياس فعالية المبيد",
+                    "اختبار لتحديد مدة صلاحية المبيد"
+                ],
+                correctAnswer: 1,
+                explanation: "اختبار المرطبان (JarTest) هو اختبار للتأكد من التوافق الكيميائي بين المبيدات قبل الخلط، حيث يتم خلط كميات صغيرة من المبيدات بنفس التركيزات."
+            },
+            {
+                question: "ما هو الترتيب الصحيح لإضافة المبيدات عند الخلط؟",
+                options: [
+                    "سائل قابل للذوبان (SL) أولاً، ثم مسحوق قابل للبلل (WP)",
+                    "مسحوق قابل للبلل (WP) أولاً، ثم سائل قابل للذوبان (SL)",
+                    "لا يوجد ترتيب محدد",
+                    "جميع المبيدات تخلط معًا في نفس الوقت"
+                ],
+                correctAnswer: 1,
+                explanation: "الترتيب الصحيح لإضافة المبيدات عند الخلط يبدأ بالمسحوق القابل للبلل (WP) أولاً، ثم الحبيبات، ثم المعلقات، وأخيراً السوائل القابلة للذوبان (SL)."
+            },
+            {
+                question: "ما هي أول خطوة في خارطة طريق المهندس الزراعي؟",
+                options: [
+                    "الرش الكيميائي الفوري",
+                    "الوقاية أولًا بالأساليب الوقائية والزراعية",
+                    "شراء أغلى المبيدات",
+                    "زيادة جرعات المبيدات"
+                ],
+                correctAnswer: 1,
+                explanation: "أول خطوة في خارطة طريق المهندس الزراعي هي الوقاية أولًا بالأساليب الوقائية والزراعية مثل الدورة الزراعية والنظافة الحقلية قبل اللجوء إلى أي تدخل كيميائي."
+            },
+            {
+                question: "ما هو أهمية التشخيص الدقيق للآفة؟",
+                options: [
+                    "لا أهمية له",
+                    "يحدد الأداة المناسبة للمكافحة",
+                    "يزيد من تكاليف المكافحة",
+                    "يقلل من فعالية المكافحة"
+                ],
+                correctAnswer: 1,
+                explanation: "التشخيص الدقيق للآفة يحدد نوع الآفة، ونمط ضررها، والمرحلة الحيوية التي تمر بها، مما يحدد الأداة المناسبة للمكافحة."
+            },
+            {
+                question: "ما هي المبيدات المفضلة في الاختيار الذكي؟",
+                options: [
+                    "المبيدات الكيميائية الأكثر سمية",
+                    "المبيدات الحيوية والمنتقاة مثل الفيرمونات ومنظمات نمو الحشرات",
+                    "المبيدات المحظورة عالمياً",
+                    "المبيدات الأكثر تكلفة"
+                ],
+                correctAnswer: 1,
+                explanation: "في الاختيار الذكي، يُفضل دائمًا البدء بالمبيدات الحيوية والمنتقاة، مثل الفيرمونات ومنظمات نمو الحشرات (IGRs)، نظرًا لفعاليتها العالية وأمانها."
+            },
+            {
+                question: "ما الذي يجب مراعاته عند الاستخدام المسؤول للمبيدات الكيميائية؟",
+                options: [
+                    "اختيار الفئة الأكثر خطورة",
+                    "اختيار الفئة الأقل خطورة والأكثر فعالية، مع الالتزام بالجرعات الموصى بها",
+                    "زيادة الجرعات الموصى بها",
+                    "تجاهل قواعد السلامة"
+                ],
+                correctAnswer: 1,
+                explanation: "عند الاستخدام المسؤول للمبيدات الكيميائية، يجب اختيار الفئة الأقل خطورة والأكثر فعالية، مع الالتزام الصارم بالجرعات الموصى بها وقواعد السلامة."
+            },
+            {
+                question: "لماذا تعتبر المراقبة المستمرة مهمة بعد عملية المكافحة؟",
+                options: [
+                    "لا أهمية لها",
+                    "لتقييم فعالية الرش وتحديد الحاجة لأي تدخلات مستقبلية",
+                    "لزيادة استخدام المبيدات",
+                    "لتقليل تكاليف المكافحة"
+                ],
+                correctAnswer: 1,
+                explanation: "المراقبة المستمرة بعد عملية المكافحة مهمة لتقييم فعالية الرش وتحديد الحاجة لأي تدخلات مستقبلية."
+            },
+            {
+                question: "ما هو دور المهندس الزراعي الحديث؟",
+                options: [
+                    "منفذ فقط للتوصيات الفنية",
+                    "حارس للبيئة وحامي للإنتاجية",
+                    "مجرد راش للمبيدات",
+                    "تاجر للمبيدات"
+                ],
+                correctAnswer: 1,
+                explanation: "المهندس الزراعي الحديث ليس مجرد منفذ، بل هو حارس للبيئة وحامي للإنتاجية، ويُمثل تطبيق المعارف والممارسات أساسًا لضمان استدامة الأمن الغذائي والربحية الزراعية."
+            }
+        ];
+        
+        // متغيرات الحالة
+        let currentQuestion = 0;
+        let userAnswers = [];
+        let timer;
+        let timeRemaining = 300; // 5 دقائق بالثواني
+        
+        // إعداد الخلفية ثلاثية الأبعاد
+        function init3DBackground() {
+            const canvas = document.getElementById('bg-canvas');
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+            const renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true });
+            
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setClearColor(0xf5f9f5, 1);
+            
+            // إنشاء أوراق شجر عائمة
+            const leaves = [];
+            const leafGeometry = new THREE.SphereGeometry(0.5, 6, 6);
+            
+            for (let i = 0; i < 50; i++) {
+                const leafMaterial = new THREE.MeshBasicMaterial({
+                    color: new THREE.Color(Math.random() * 0.2 + 0.4, Math.random() * 0.4 + 0.5, 0.2),
+                    transparent: true,
+                    opacity: Math.random() * 0.5 + 0.3
+                });
+                
+                const leaf = new THREE.Mesh(leafGeometry, leafMaterial);
+                leaf.position.x = Math.random() * 100 - 50;
+                leaf.position.y = Math.random() * 100 - 50;
+                leaf.position.z = Math.random() * 30 - 15;
+                
+                leaf.rotation.x = Math.random() * Math.PI;
+                leaf.rotation.y = Math.random() * Math.PI;
+                
+                leaf.userData = {
+                    rotationSpeed: Math.random() * 0.01 + 0.005,
+                    floatSpeed: Math.random() * 0.01 + 0.005,
+                    floatRange: Math.random() * 2 + 1
+                };
+                
+                leaves.push(leaf);
+                scene.add(leaf);
+            }
+            
+            camera.position.z = 30;
+            
+            // حركة الأوراق
+            function animate() {
+                requestAnimationFrame(animate);
+                
+                leaves.forEach(leaf => {
+                    leaf.rotation.x += leaf.userData.rotationSpeed;
+                    leaf.rotation.y += leaf.userData.rotationSpeed;
+                    leaf.position.y += Math.sin(Date.now() * leaf.userData.floatSpeed) * 0.01;
+                });
+                
+                renderer.render(scene, camera);
+            }
+            
+            animate();
+            
+            // التعامل مع تغيير حجم الشاشة
+            window.addEventListener('resize', () => {
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+            });
+        }
+        
+        // عرض الصفحة المحددة
+        function showPage(pageId) {
+            // إخفاء جميع الصفحات
+            const pages = document.querySelectorAll('.content-page');
+            pages.forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // إزالة النشط من جميع أزرار التنقل
+            const tabs = document.querySelectorAll('.nav-tab');
+            tabs.forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // عرض الصفحة المحددة
+            document.getElementById(`${pageId}-page`).classList.add('active');
+            
+            // تفعيل زر التنقل المحدد
+            event.target.classList.add('active');
+            
+            // التمرير إلى الأعلى
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            
+            // إذا كانت صفحة المحتوى، قم بتهيئة الرسم البياني
+            if (pageId === 'home') {
+                initLossesChart();
+            }
+        }
+        
+        // عرض قسم معين في صفحة المحتوى
+        function showSection(sectionId) {
+            const section = document.getElementById(sectionId);
+            section.scrollIntoView({ behavior: 'smooth' });
+            
+            // إضافة تأثير تمييز للقسم
+            section.style.transition = 'all 0.5s ease';
+            section.style.transform = 'scale(1.02)';
+            section.style.boxShadow = '0 15px 30px rgba(0, 0, 0, 0.2)';
+            
+            setTimeout(() => {
+                section.style.transform = 'scale(1)';
+                section.style.boxShadow = '0 4px 6px rgba(0, 0, 0, 0.1)';
+            }, 1000);
+        }
+        
+        // تبديل الأكورديون
+        function toggleAccordion(header) {
+            const item = header.parentElement;
+            const content = item.querySelector('.accordion-content');
+            const icon = header.querySelector('.accordion-icon');
+            
+            // إغلاق جميع العناصر الأخرى
+            const allItems = document.querySelectorAll('.accordion-item');
+            allItems.forEach(accItem => {
+                if (accItem !== item) {
+                    accItem.classList.remove('active');
+                    accItem.querySelector('.accordion-content').style.maxHeight = '0';
+                }
+            });
+            
+            // تبديل العنصر الحالي
+            item.classList.toggle('active');
+            
+            if (item.classList.contains('active')) {
+                content.style.maxHeight = content.scrollHeight + 'px';
+            } else {
+                content.style.maxHeight = '0';
+            }
+        }
+        
+        // تهيئة رسم بياني للخسائر
+        function initLossesChart() {
+            const ctx = document.getElementById('lossesChart');
+            if (!ctx) return;
+            
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['الفاكهة', 'الخضروات', 'الحبوب', 'بعد الحصاد'],
+                    datasets: [{
+                        label: 'نسبة الخسائر (%)',
+                        data: [78, 54, 30, 25],
+                        backgroundColor: [
+                            'rgba(255, 99, 132, 0.7)',
+                            'rgba(54, 162, 235, 0.7)',
+                            'rgba(255, 206, 86, 0.7)',
+                            'rgba(75, 192, 192, 0.7)'
+                        ],
+                        borderColor: [
+                            'rgba(255, 99, 132, 1)',
+                            'rgba(54, 162, 235, 1)',
+                            'rgba(255, 206, 86, 1)',
+                            'rgba(75, 192, 192, 1)'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'نسبة الخسائر في المحاصيل الزراعية بسبب الآفات',
+                            font: {
+                                size: 16,
+                                family: "'Tajawal', sans-serif"
+                            }
+                        },
+                        legend: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100,
+                            ticks: {
+                                callback: function(value) {
+                                    return value + '%';
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+        
+        // بدء الاختبار
+        function startQuiz() {
+            // إخفاء معلومات الاختبار وعرض حاوية الاختبار
+            document.querySelector('#quiz-page > .content-card').style.display = 'none';
+            document.getElementById('quiz-container').style.display = 'block';
+            
+            // تهيئة إجابات المستخدم
+            userAnswers = new Array(questions.length).fill(null);
+            
+            // عرض السؤال الأول
+            showQuestion();
+            
+            // بدء المؤقت
+            startTimer();
+        }
+        
+        // بدء المؤقت
+        function startTimer() {
+            updateTimerDisplay();
+            
+            timer = setInterval(() => {
+                timeRemaining--;
+                updateTimerDisplay();
+                
+                if (timeRemaining <= 0) {
+                    clearInterval(timer);
+                    submitQuiz();
+                }
+            }, 1000);
+        }
+        
+        // تحديث عرض المؤقت
+        function updateTimerDisplay() {
+            const minutes = Math.floor(timeRemaining / 60);
+            const seconds = timeRemaining % 60;
+            document.getElementById('timer').textContent = 
+                `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        }
+        
+        // عرض السؤال الحالي
+        function showQuestion() {
+            const question = questions[currentQuestion];
+            document.getElementById('question-text').textContent = question.question;
+            document.getElementById('current-question').textContent = currentQuestion + 1;
+            
+            // تحديث شريط التقدم
+            const progress = ((currentQuestion + 1) / questions.length) * 100;
+            document.getElementById('progress').style.width = `${progress}%`;
+            document.getElementById('progress-percentage').textContent = `${Math.round(progress)}%`;
+            
+            // عرض الخيارات
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+            
+            question.options.forEach((option, index) => {
+                const optionElement = document.createElement('div');
+                optionElement.className = 'option';
+                if (userAnswers[currentQuestion] === index) {
+                    optionElement.classList.add('selected');
+                }
+                
+                optionElement.innerHTML = `
+                    <div class="option-letter">${String.fromCharCode(65 + index)}</div>
+                    <div>${option}</div>
+                `;
+                
+                optionElement.addEventListener('click', () => selectOption(index));
+                optionsContainer.appendChild(optionElement);
+            });
+            
+            // تحديث أزرار التنقل
+            document.getElementById('prev-btn').disabled = currentQuestion === 0;
+            document.getElementById('next-btn').style.display = currentQuestion === questions.length - 1 ? 'none' : 'flex';
+            document.getElementById('submit-btn').style.display = currentQuestion === questions.length - 1 ? 'block' : 'none';
+        }
+        
+        // اختيار إجابة
+        function selectOption(index) {
+            userAnswers[currentQuestion] = index;
+            
+            // تحديث واجهة المستخدم
+            const options = document.querySelectorAll('.option');
+            options.forEach((option, i) => {
+                if (i === index) {
+                    option.classList.add('selected');
+                } else {
+                    option.classList.remove('selected');
+                }
+            });
+        }
+        
+        // الانتقال للسؤال التالي
+        function nextQuestion() {
+            if (currentQuestion < questions.length - 1) {
+                currentQuestion++;
+                showQuestion();
+            }
+        }
+        
+        // العودة للسؤال السابق
+        function previousQuestion() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                showQuestion();
+            }
+        }
+        
+        // تسليم الاختبار
+        function submitQuiz() {
+            // التحقق من أن جميع الأسئلة تمت الإجابة عليها
+            if (userAnswers.includes(null)) {
+                Swal.fire({
+                    title: 'تنبيه',
+                    text: 'يجب الإجابة على جميع الأسئلة قبل تسليم الاختبار',
+                    icon: 'warning',
+                    confirmButtonText: 'موافق',
+                    confirmButtonColor: '#2e7d32'
+                });
+                return;
+            }
+            
+            // إيقاف المؤقت
+            clearInterval(timer);
+            
+            // حساب النتائج
+            let correctCount = 0;
+            userAnswers.forEach((answer, index) => {
+                if (answer === questions[index].correctAnswer) {
+                    correctCount++;
+                }
+            });
+            
+            const incorrectCount = questions.length - correctCount;
+            const percentage = Math.round((correctCount / questions.length) * 100);
+            
+            // عرض صفحة النتائج
+            document.getElementById('quiz-container').style.display = 'none';
+            document.getElementById('results-container').style.display = 'block';
+            
+            // عرض النتائج
+            const scoreElement = document.getElementById('score');
+            scoreElement.textContent = `${correctCount}/${questions.length}`;
+            scoreElement.className = percentage >= 60 ? 'score pass' : 'score fail';
+            
+            document.getElementById('score-message').textContent = 
+                percentage >= 60 ? 'تهانينا! لقد نجحت في الاختبار' : 'للأسف! لم تنجح في الاختبار، حاول مرة أخرى';
+            
+            document.getElementById('correct-count').textContent = correctCount;
+            document.getElementById('incorrect-count').textContent = incorrectCount;
+            document.getElementById('percentage').textContent = `${percentage}%`;
+            
+            // عرض مراجعة الإجابات
+            const reviewContainer = document.getElementById('review-items');
+            reviewContainer.innerHTML = '';
+            
+            questions.forEach((question, index) => {
+                const isCorrect = userAnswers[index] === question.correctAnswer;
+                
+                const reviewItem = document.createElement('div');
+                reviewItem.className = 'review-item';
+                
+                let optionsHtml = '';
+                question.options.forEach((option, i) => {
+                    let optionClass = '';
+                    if (i === question.correctAnswer) {
+                        optionClass = 'correct-answer';
+                    } else if (i === userAnswers[index] && !isCorrect) {
+                        optionClass = 'user-answer';
+                    }
+                    
+                    optionsHtml += `
+                        <div class="review-option ${optionClass}">
+                            ${String.fromCharCode(65 + i)}. ${option}
+                        </div>
+                    `;
+                });
+                
+                reviewItem.innerHTML = `
+                    <div class="review-question">
+                        ${index + 1}. ${question.question}
+                    </div>
+                    <div class="review-options">
+                        ${optionsHtml}
+                    </div>
+                    <div class="review-explanation">
+                        <strong>الشرح:</strong> ${question.explanation}
+                    </div>
+                `;
+                
+                reviewContainer.appendChild(reviewItem);
+            });
+        }
+        
+        // إعادة الاختبار
+        function restartQuiz() {
+            // إعادة تعيين المتغيرات
+            currentQuestion = 0;
+            userAnswers = [];
+            timeRemaining = 300;
+            
+            // إخفاء صفحة النتائج وعرض معلومات الاختبار
+            document.getElementById('results-container').style.display = 'none';
+            document.querySelector('#quiz-page > .content-card').style.display = 'block';
+            document.getElementById('quiz-container').style.display = 'none';
+        }
+        
+        // التمرير إلى الأعلى
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        
+        // إظهار/إخفاء زر التمرير للأعلى
+        window.addEventListener('scroll', () => {
+            const scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
+            const scrollButton = document.getElementById('scroll-top');
+            
+            if (scrollTop > 300) {
+                scrollButton.classList.add('visible');
+            } else {
+                scrollButton.classList.remove('visible');
+            }
+        });
+        
+        // تهيئة الصفحة
+        window.onload = function() {
+            init3DBackground();
+            initLossesChart();
+        };
+    </script>
+</body>
+</html>
